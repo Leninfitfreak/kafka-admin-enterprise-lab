@@ -1,0 +1,58 @@
+{
+  "title": "Kafka Admin Enterprise Lab",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Broker Health",
+      "gridPos": {"h": 5, "w": 6, "x": 0, "y": 0},
+      "targets": [{"expr": "kafka_brokers", "legendFormat": "brokers"}]
+    },
+    {
+      "type": "stat",
+      "title": "Under Replicated Partitions",
+      "gridPos": {"h": 5, "w": 6, "x": 6, "y": 0},
+      "targets": [{"expr": "sum(kafka_topic_partition_under_replicated_partition)", "legendFormat": "under replicated"}]
+    },
+    {
+      "type": "stat",
+      "title": "ISR Count",
+      "gridPos": {"h": 5, "w": 6, "x": 12, "y": 0},
+      "targets": [{"expr": "sum(kafka_topic_partition_in_sync_replica)", "legendFormat": "isr"}]
+    },
+    {
+      "type": "stat",
+      "title": "Consumer Lag",
+      "gridPos": {"h": 5, "w": 6, "x": 18, "y": 0},
+      "targets": [{"expr": "sum(kafka_consumergroup_lag)", "legendFormat": "lag"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "Throughput",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 5},
+      "targets": [
+        {"expr": "sum(rate(kafka_topic_partition_current_offset[5m])) by (topic)", "legendFormat": "{{topic}}"}
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Consumer Lag by Group",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 5},
+      "targets": [
+        {"expr": "sum(kafka_consumergroup_lag) by (consumergroup)", "legendFormat": "{{consumergroup}}"}
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Broker JVM / Request Latency / Disk Usage",
+      "gridPos": {"h": 6, "w": 24, "x": 0, "y": 13},
+      "options": {
+        "mode": "markdown",
+        "content": "The lab ships with Kafka Exporter for cluster, topic, ISR, and consumer-group metrics. For production-style JVM, request-latency, and disk panels, add JMX Exporter and node-level exporters as shown in `docs/monitoring-notes.md`."
+      }
+    }
+  ]
+}
